@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TubeTools - Free YouTube Tools Worldwide</title>
+<meta name="description" content="TubeTools - Free YouTube Title Generator, Tags Generator, Thumbnail Downloader, Money Calculator & 1000+ Cool Name Generator">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3445591072896030" crossorigin="anonymous"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0f0f;color:white}
+header{background:linear-gradient(90deg,#ff0000,#ff4d4d);padding:28px 15px;text-align:center}
+header h1{font-size:38px} header h1 span{color:#000;background:#fff;padding:0 10px;border-radius:10px}
+header p{margin-top:8px;opacity:.95;font-size:16px}
+.container{max-width:950px;margin:auto;padding:20px}
+.card{background:#1f1f1f;padding:22px;border-radius:16px;margin-bottom:22px}
+.card h2{color:#ff4d4d;margin-bottom:12px}
+.card p{color:#ccc;line-height:1.6}
+input,textarea,select{width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:15px;background:#2a2a2a;color:white}
+button{background:#ff0000;color:white;border:none;padding:13px 20px;border-radius:10px;font-size:16px;cursor:pointer;width:100%;margin-top:5px;font-weight:bold}
+button:hover{background:#cc0000}
+.result{background:#2a2a2a;padding:15px;border-radius:10px;margin-top:12px;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow:auto;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr} header h1{font-size:30px}}
+footer{text-align:center;padding:20px;color:#888}
+.ad{background:#222;text-align:center;padding:15px;border-radius:12px;margin:20px 0;color:#888}
+.badge{background:#ff0000;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
+.name-box{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.name-box span{background:#333;padding:8px 12px;border-radius:20px;font-size:14px;cursor:pointer}
+.name-box span:hover{background:#ff0000}
+</style>
+</head>
+<body>
+<header>
+<h1><span>TT</span> TubeTools</h1>
+<p>Free YouTube Tools For Creators Worldwide - 100% Free, No Login</p>
+</header>
+
+<div class="container">
+<div class="ad">Advertisement</div>
+
+<!-- NAME GENERATOR -->
+<div class="card">
+<h2>🔥 <span class="badge">NEW</span> Cool Name Generator - 1000+ Names</h2>
+<p>Generate cool, stylish & unique YouTube channel names. Perfect for Gaming, Vlogging, Tech, Music & more!</p>
+<input id="nameKeyword" placeholder="Enter a word... e.g. Beast, Tech, King, Gamer">
+<select id="nameStyle">
+<option value="cool">Cool Style</option>
+<option value="gaming">Gaming Style</option>
+<option value="pro">Pro / Brand Style</option>
+<option value="funny">Funny Style</option>
+</select>
+<button onclick="genNames()">Generate 1000+ Names 🔥</button>
+<div style="margin-top:10px;display:flex;gap:10px">
+<button onclick="copyNames()" style="background:#333">Copy All Names</button>
+<button onclick="genNames()" style="background:#333">Shuffle Again 🔄</button>
+</div>
+<div id="nameOut" class="name-box">Your 1000+ cool names will appear here...</div>
+<div id="nameCount" style="margin-top:10px;color:#ff4d4d;font-weight:bold"></div>
+</div>
+
+<!-- TITLE GENERATOR -->
+<div class="card">
+<h2>🎬 YouTube Title Generator</h2>
+<input id="titleTopic" placeholder="Enter topic... e.g. How to Grow on YouTube">
+<button onclick="genTitle()">Generate Titles</button>
+<div id="titleOut" class="result">Your titles will appear here...</div>
+</div>
+
+<!-- TAGS GENERATOR -->
+<div class="card">
+<h2>🏷️ Tags Generator</h2>
+<input id="tagTopic" placeholder="Enter video topic...">
+<button onclick="genTags()">Generate Tags</button>
+<div id="tagOut" class="result">Your tags will appear here...</div>
+</div>
+
+<!-- THUMBNAIL -->
+<div class="card">
+<h2>🖼️ Thumbnail Downloader</h2>
+<input id="ytLink" placeholder="Paste YouTube Video Link...">
+<button onclick="getThumb()">Get Thumbnail</button>
+<div id="thumbOut" class="result">Your thumbnail will appear here...</div>
+<img id="thumbImg" style="width:100%;border-radius:12px;margin-top:10px;display:none">
+</div>
+
+<!-- MONEY CALCULATOR -->
+<div class="card">
+<h2>💰 YouTube Money Calculator</h2>
+<div class="grid">
+<input id="views" type="number" placeholder="Views - e.g. 100000">
+<select id="cpm"><option value="1">India - $1 CPM</option><option value="3">USA - $3 CPM</option><option value="5">USA High - $5 CPM</option><option value="10">Finance - $10 CPM</option><option value="15">Premium - $15 CPM</option></select>
+</div>
+<button onclick="calcMoney()">Calculate Earning</button>
+<div id="moneyOut" class="result">Your earning will appear here...</div>
+</div>
+
+<div class="ad">Advertisement</div>
+
+<div class="card">
+<h2>🌍 Why TubeTools?</h2>
+<p>✅ 100% Free Tools<br>✅ No Login Needed<br>✅ Works Worldwide<br>✅ For New & Pro YouTubers<br>✅ Mobile Friendly</p>
+</div>
+
+</div>
+<footer>© 2026 TubeTools - Made For Creators Worldwide</footer>
+
+<script>
+let allNames=[];
+function genNames(){
+let kw=document.getElementById('nameKeyword').value.trim() || "Beast";
+let style=document.getElementById('nameStyle').value;
+let prefixes=["Mr","TheReal","Its","Official","Real","Super","Mega","Ultra","King","Queen","Pro","Elite","Dark","Shadow","Ghost","Fire","Ice","Thunder","Lightning","Cyber","Turbo","Hyper","Crazy","Epic","Legend","Alpha","Beta","Prime","X","Z","Neo","Zero","Infinity","Cosmic","Pixel","Vortex","Blaze","Storm","Rocket","Ninja","Warrior","Hunter","Sniper","Monster","Demon","Angel","Phantom","Rebel","Wild","Lucky","Golden","Silver","Diamond","Platinum","Iron","Steel","Titan","God","Lord","Master","Boss","Chief","Captain","Doctor","Professor","Guru","Star","Hero","Champion","Winner","Beast","Gamer","Player","Creator","Maker","Studio","TV","Official","Hub","World","Zone","Land","Army","Squad","Gang","Crew","Club","Family"];
+let suffixes=["Gaming","Plays","YT","Tube","Vlogs","Official","TV","Hub","World","Zone","Army","Squad","Gang","Crew","Club","Life","Daily","Shorts","Live","Central","Studio","Show","Channel","Universe","Empire","Kingdom","Nation","Legends","Warriors","Beast","Master","Pro","X","YT","HD","4K","Gaming","Vibes","Zone","Lab","Factory","House","Point","Spot","Corner","Verse","Galaxy","King","Queen","Boss","Star","Hero","Guru","Expert","Geek","Nerd","Wizard","Magic","Tech","Fun","Crazy","Epic","Viral","Trending","Prime","Elite","Max","Ultra","Plus","One","Zero","100","999","247","Official"];
+let middles=["","_",".","x","X","_","_",""];
+let styles={cool:["","_","X",""],gaming:["Gaming","Plays","YT","OP"],pro:["Official","TV","Studio","Hub"],funny:["LOL","Funny","Crazy","Memes"]};
+allNames=[];
+let used=new Set();
+let attempts=0;
+while(allNames.length<1000 && attempts<5000){
+attempts++;
+let p=prefixes[Math.floor(Math.random()*prefixes.length)];
+let s=suffixes[Math.floor(Math.random()*suffixes.length)];
+let m=middles[Math.floor(Math.random()*middles.length)];
+let extra="";
+if(style==="gaming") extra=styles.gaming[Math.floor(Math.random()*styles.gaming.length)];
+if(style==="pro") extra=styles.pro[Math.floor(Math.random()*styles.pro.length)];
+if(style==="funny") extra=styles.funny[Math.floor(Math.random()*styles.funny.length)];
+let num=Math.random()>0.5? Math.floor(Math.random()*999):"";
+let patterns=[
+`${kw}${p}`,`${p}${kw}`,`${kw}${s}`,`${kw}${m}${s}`,`${p}${kw}${s}`,`${kw}${extra}`,`${kw}${num}`,`${kw} ${s}`,`${kw} ${p}`,`${p} ${kw} ${s}`,`${kw}_${s}`,`${kw}x${s}`,`Its${kw}`,`The${kw}`,`Mr${kw}`,`${kw}Official`, `${kw}YT`, `${kw}Gaming`, `${kw}Vlogs`
+];
+let name=patterns[Math.floor(Math.random()*patterns.length)];
+if(!used.has(name) && name.length>2){used.add(name);allNames.push(name);}
+}
+let html=allNames.map(n=>`<span onclick="copyOne('${n}')">${n}</span>`).join('');
+document.getElementById('nameOut').innerHTML=html;
+document.getElementById('nameCount').innerText=`✅ ${allNames.length} Cool Names Generated! Click any name to copy.`;
+}
+function copyOne(n){navigator.clipboard.writeText(n);alert("Copied: "+n);}
+function copyNames(){navigator.clipboard.writeText(allNames.join(', '));alert("All Names Copied!");}
+function genTitle(){
+let t=document.getElementById('titleTopic').value || "YouTube Growth";
+let titles=[`10 Secrets About ${t} Nobody Tells You!`,`How I Mastered ${t} in 30 Days (Step by Step)`,`${t} - The Ultimate Guide For Beginners!`,`I Tried ${t} For 7 Days - Shocking Result!`,`Stop Doing ${t} Wrong! Do This Instead`,`Top 5 ${t} Tips That Actually Work in 2026`,`$1000 From ${t}? My Real Story!`,`Beginners Guide To ${t} | Full Tutorial`,`${t} Explained in 10 Minutes!`,`Why 99% Fail At ${t} (And How To Win)`];
+document.getElementById('titleOut').innerText=titles.join('\n\n');
+}
+function genTags(){
+let t=document.getElementById('tagTopic').value || "youtube growth";
+let tags=[t, t+" tips", t+" tutorial", t+" for beginners", "how to "+t, t+" 2026", "youtube tips", "grow on youtube", "viral video", "youtube growth", "content creator", "youtuber tips", t+" explained", "best "+t];
+document.getElementById('tagOut').innerText=tags.join(', ');
+}
+function getThumb(){
+let link=document.getElementById('ytLink').value;
+let id="";
+if(link.includes('v=')) id=link.split('v=')[1].split('&')[0];
+else if(link.includes('youtu.be/')) id=link.split('youtu.be/')[1].split('?')[0];
+else if(link.includes('shorts/')) id=link.split('shorts/')[1].split('?')[0];
+if(!id){document.getElementById('thumbOut').innerText="Please enter a valid link!";return;}
+let url=`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+document.getElementById('thumbImg').src=url;
+document.getElementById('thumbImg').style.display='block';
+document.getElementById('thumbOut').innerText="Thumbnail Found! Long press on image to download.\n\nLink: "+url;
+}
+function calcMoney(){
+let v=parseFloat(document.getElementById('views').value)||0;
+let cpm=parseFloat(document.getElementById('cpm').value)||1;
+let earn=(v/1000)*cpm;
+document.getElementById('moneyOut').innerText=`Views: ${v.toLocaleString()}\nCPM: $${cpm}\n\nEstimated Earning: $${earn.toFixed(2)}`;
+}
+</script>
+</body>
+</html>
